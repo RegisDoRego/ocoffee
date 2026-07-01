@@ -12,3 +12,6 @@ Afin de formater les données au format adéquat j'ai eu recours à l'IA Claude,
 
 INSERT INTO "country" ("name") VALUES
 ('Italie'); -->
+
+** Implémentation consigne **
+Mise en place BDD OK, architecture MVC + fichier statiques OK"
