@@ -2,14 +2,14 @@ import dataMapper from "../dataMapper.js";
 
 const productController = {
     productDetails: async function(req, res) {
+        const targetId = req.params.id;
         try {
-            const coffee = await dataMapper.productCall();
-            if (coffee.availability = true) {
-                coffee.availability = "Oui"
-            } else {
-                coffee.availability = "Non"
-            }
-            console.log(coffee)
+            const coffee = await dataMapper.productCall(targetId);
+                if (`${coffee.availability}` == `false`) {
+                    coffee.availability = "Non";
+                } else {
+                     coffee.availability = "Oui";
+                }
             res.render("product", {coffee});
         } catch (error) {
             console.log(error);

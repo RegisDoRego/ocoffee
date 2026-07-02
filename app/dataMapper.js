@@ -15,8 +15,8 @@ const dataMapper = {
     return result.rows;
     },
 
-    productCall: async function() {
-        const sql_query = "SELECT coffee.*, country.name AS country FROM coffee JOIN country ON country_id = country.id;";
+    productCall: async function(id) {
+        const sql_query = "SELECT coffee.*, country.name AS country FROM coffee JOIN country ON country_id = country.id WHERE coffee.id="+id+";";
         const result = await client.query(sql_query);
         return result.rows[0];
     }
