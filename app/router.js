@@ -11,3 +11,4 @@ router.get("/catalog", mainController.catalog);
 router.get("/products/:id", productController.productDetails);
 
 export default router;
+

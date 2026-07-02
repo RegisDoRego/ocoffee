@@ -23,3 +23,4 @@ const dataMapper = {
 };
 
 export default dataMapper;
+
