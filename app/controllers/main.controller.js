@@ -12,8 +12,15 @@ const mainController = {
         
     },
 
-    catalog: (req, res) => {
-        res.render("catalog");
+    catalog: async function(req, res) {
+        try {
+            const coffees = await dataMapper.coffeeList();
+            res.render("catalog", {coffees});
+        } catch (error) {
+            console.log(error);
+            res.status(500).send("You have failed me for the last time!");
+        }
+        
     },
 }
 

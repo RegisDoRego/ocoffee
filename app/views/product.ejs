@@ -1,0 +1,38 @@
+<%- include ('partials/header') %>
+
+    <link rel="stylesheet" href="../css/catalog.css" />
+
+    <script defer src="../js/catalog.js"></script>
+  </head>
+
+  <body>
+    <!-- Include Header here -->
+
+    <main>
+      <section id="catalog">
+        
+        <h1>Tout savoir sur notre <%= coffee.name %></h1>
+          <article>
+            <img
+              src="../images/coffees/<%=coffee.id %>.png"
+              alt="coffee.name %>"
+            />
+            <div>
+              <h2><%= coffee.name %></h2>
+              <p><%= coffee.description %></p>
+              <p>Origine <%=coffee.country %></p>
+              <p><%=coffee.price %> €/kg</p>
+              <p>Disponible : <%=coffee.availability %></p>
+              
+            </div>
+          </article>
+          
+        </div>
+
+        <button class="button" id="see-all-products-button">
+          Voir tous les produits
+        </button>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
