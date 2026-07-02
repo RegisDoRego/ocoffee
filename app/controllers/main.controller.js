@@ -1,6 +1,15 @@
+import dataMapper from "../dataMapper.js";
+
 const mainController = {
-    homePage: (req, res) => {
-        res.render("home");
+    homePage: async function(req, res) {
+        try {
+            const coffees = await dataMapper.latestThree();
+            res.render("home", {coffees});
+        } catch (error) {
+            console.log(error);
+            res.status(500).send("You have failed me for the last time!");
+        }
+        
     },
 
     catalog: (req, res) => {
