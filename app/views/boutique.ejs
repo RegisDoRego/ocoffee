@@ -1,0 +1,34 @@
+<%- include('partials/header', { title: '| Boutique' }) %>
+
+    <link rel="stylesheet" href="../css/catalog.css" />
+
+    <script defer src="../js/catalog.js"></script>
+  </head>
+
+  <body>
+    <!-- Include Header here -->
+
+    <main>
+      <section id="catalog">
+        <h1>Notre boutique</h1>
+        <form action="" method="get"><input type="text" name="filter" id="filter" value="" placeholder="Espresso"><button type="submit">Filtrer</button></form>
+        <% for (coffee of coffees) { %> 
+        <div class="articles" id="articles-list">
+          <article>
+            <img
+              src="../images/coffees/<%= coffee.id %>.png"
+              alt="<%= coffee.name %>"
+            />
+            <div>
+              <h2><%= coffee.name %></h2>
+              <p><%= coffee.price %> €/kg</p>
+              <a class="button-outline" >Ajouter au panier</a>
+            </div>
+          </article>
+          
+        </div>
+        <% } %>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
