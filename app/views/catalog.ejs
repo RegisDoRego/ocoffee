@@ -11,7 +11,7 @@
     <main>
       <section id="catalog">
         <h1>Notre catalogue</h1>
-
+        <form action="/catalog/result" method="get"><label for="filter">Recherche </label><input type="text" name="name" id="name" value="" placeholder="Espresso"><button type="submit">Filtrer</button></form>
         <div class="articles only-display-3-articles" id="articles-list">
           <% for (const coffee of coffees) { %> 
           <article>

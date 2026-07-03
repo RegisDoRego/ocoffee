@@ -22,6 +22,16 @@ const mainController = {
         }
         
     },
+
+    selecta: async function(req, res) {
+        try {
+            const coffees = await dataMapper.searchCoffee();
+            res.render("catalog", {coffees})
+        } catch (error) {
+            console.log(error);
+            res.status(500).send("U dun goofed!");
+        }
+    }
 }
 
 export default mainController;

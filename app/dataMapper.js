@@ -21,11 +21,19 @@ const dataMapper = {
         return result.rows[0];
     },
 
-    getAvailableCoffees: (req, res) => {        
-        const foundCoffee = "SELECT id, name, price FROM coffee WHERE availability = true";
+    getAvailableCoffees: async function(req, res) {        
+        const sql_query = "SELECT id, name, price FROM coffee WHERE availability = true";
+        const result = await client.query(sql_query);
+        return result.rows;
+    },
     
+    searchCoffee: async function(req, res) {
+        const search = req;
+        const result = await client.query(`SELECT * FROM coffee WHERE coffee.name LIKE ${search};`, [search]);
         
-      }
+         
+        return result.rows;
+    },
 };
 
 export default dataMapper;

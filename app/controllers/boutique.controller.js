@@ -9,13 +9,19 @@ const boutiqueController = {
         } catch (error) {
             console.log(error);
             res.status(500).send("You have failed me for the last time!");
-        }
-        
+        }        
     },
 
-    cartView: (req, res) => {
-        res.send("Nan, sérieux là deux secondes !")
-    }
+    coffeeFilter: async function(req, res) {
+        try {
+            const coffees = await dataMapper.filtering();
+            res.render("boutique", {coffees});
+        } catch (error) {
+            console.log(error);
+            res.status(500).send("You have failed me for the last time!");
+        }        
+    },
+
 };
 
 export default boutiqueController;
