@@ -20,3 +20,6 @@ Mise en place BDD OK, architecture MVC + fichier statiques OK"
 
 Mise en place des routes dynamiques, création d'une page "Produits" individuelle. 
 Tenté d'implémenter le bouton qui permet de montrer tous les articles, sans succès.
+
+### Jour 03 ###
+Tentative d'ajouter une option de recherche dans la page catalogue infructueuse : impossible d'inroduire les données de mon input dans la fonction SQL
