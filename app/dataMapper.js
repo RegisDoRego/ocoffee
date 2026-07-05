@@ -34,6 +34,20 @@ const dataMapper = {
          
         return result.rows;
     },
+
+    addCoffee: async function(tikwahukwa) {
+        // Je vais destructurer à nouveau mon studentInfos
+        const {name, description, price, availability, country_id} = tikwahukwa;
+        const sql = `
+            INSERT INTO coffee
+                (name, description, price, availability, country_id)
+            VALUES
+                ('${name}', '${description}', '${price}', '${availability}', '${country_id}');
+        `;
+        const result = await client.query(sql);
+        // result.rowCount nous retourne le nombre de ligne(s) ajoutée(s) en BDD
+        return result.rowCount;
+    }
 };
 
 export default dataMapper;

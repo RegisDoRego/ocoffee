@@ -11,6 +11,7 @@ router.get("/catalog", mainController.catalog);
 router.get("/catalog/:search", mainController.selecta)
 router.get("/products/:id", productController.productDetails);
 router.get("/boutique", boutiqueController.shopping);
+router.get("/admin", adminController.addCoffee)
 
 
 export default router;
