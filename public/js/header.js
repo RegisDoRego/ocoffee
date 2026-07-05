@@ -9,12 +9,3 @@ function initBurgerMenu() {
   });
 };
 
-function showItAll() {
-  const hiddenDiv = document.getElementsByClassName("only-display-3-articles");
-  
-  if (hiddenDiv.style.display == "none") {
-    hiddenDiv.style.display = "grid";
-  } else if (hiddenDiv.style.display == "grid") {
-    hiddenDiv.style.display = "none";
-  }
-}
